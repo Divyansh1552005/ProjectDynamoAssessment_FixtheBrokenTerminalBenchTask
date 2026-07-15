@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/divyansh/.local/share/uv/tools/harbor/lib64/python3.14/site-packages/harbor/trial/trial.py", line 345, in run
+    await self._run()
+  File "/home/divyansh/.local/share/uv/tools/harbor/lib64/python3.14/site-packages/harbor/trial/single_step.py", line 46, in _run
+    await self._run_verifier()
+  File "/home/divyansh/.local/share/uv/tools/harbor/lib64/python3.14/site-packages/harbor/trial/single_step.py", line 99, in _run_verifier
+    self.result.verifier_result = await self._run_shared_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "/home/divyansh/.local/share/uv/tools/harbor/lib64/python3.14/site-packages/harbor/trial/trial.py", line 519, in _run_shared_verifier
+    return await asyncio.wait_for(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+        verifier.verify(), timeout=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/divyansh/.local/share/uv/tools/harbor/lib64/python3.14/site-packages/harbor/verifier/verifier.py", line 232, in verify
+    raise RewardFileNotFoundError(
+    ...<3 lines>...
+    )
+harbor.verifier.verifier.RewardFileNotFoundError: No reward file found at jobs/2026-07-15__12-52-22/log-report__6CdhF2E/verifier/reward.txt or jobs/2026-07-15__12-52-22/log-report__6CdhF2E/verifier/reward.json

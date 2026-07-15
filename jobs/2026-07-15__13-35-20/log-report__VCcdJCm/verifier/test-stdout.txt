@@ -1,0 +1,66 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py FFFFF                                           [100%]
+
+=================================== FAILURES ===================================
+________________ test_criterion_1_report_exists_and_valid_json _________________
+
+    def test_criterion_1_report_exists_and_valid_json():
+        """Success criterion 1: /app/report.json exists and contains valid JSON."""
+>       assert REPORT.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:37: AssertionError
+__________________ test_criterion_2_report_has_required_keys ___________________
+
+    def test_criterion_2_report_has_required_keys():
+        """Success criterion 2: JSON object contains total_requests, unique_ips, top_path."""
+>       with open(REPORT) as f:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:45: FileNotFoundError
+___________________ test_criterion_3_total_requests_correct ____________________
+
+    def test_criterion_3_total_requests_correct():
+        """Success criterion 3: total_requests exactly matches request lines in access.log."""
+        expected_total, _, _ = _expected()
+>       with open(REPORT) as f:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:54: FileNotFoundError
+_____________________ test_criterion_4_unique_ips_correct ______________________
+
+    def test_criterion_4_unique_ips_correct():
+        """Success criterion 4: unique_ips exactly matches distinct client IPs in access.log."""
+        _, expected_unique_ips, _ = _expected()
+>       with open(REPORT) as f:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:65: FileNotFoundError
+______________________ test_criterion_5_top_path_correct _______________________
+
+    def test_criterion_5_top_path_correct():
+        """Success criterion 5: top_path matches the actual most-requested path in access.log."""
+        _, _, expected_top_paths = _expected()
+>       with open(REPORT) as f:
+             ^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:76: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_report_exists_and_valid_json
+FAILED ../tests/test_outputs.py::test_criterion_2_report_has_required_keys - ...
+FAILED ../tests/test_outputs.py::test_criterion_3_total_requests_correct - Fi...
+FAILED ../tests/test_outputs.py::test_criterion_4_unique_ips_correct - FileNo...
+FAILED ../tests/test_outputs.py::test_criterion_5_top_path_correct - FileNotF...
+============================== 5 failed in 0.03s ===============================
